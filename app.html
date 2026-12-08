@@ -204,6 +204,36 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:8px;paddi
 #pageRec input[type=text]{flex:1}
 #pageRec #log{white-space:pre-wrap;max-height:40vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.45 ui-monospace,Menlo,monospace}
 #pageRec details{border-top:1px solid var(--line);margin-top:14px}
+
+/* --- 2026-12-08 polish --- */
+.narrow{display:none}
+@media (pointer:coarse){button{min-height:44px}input[type=checkbox]{width:22px;height:22px}input[type=radio]{width:20px;height:20px}}
+@media (max-width:1000px),(pointer:coarse){.wide{display:none!important}}
+@media (max-width:1000px),(pointer:coarse){.narrow{display:inline-block}}
+@media (max-width:1000px){
+  #bar{flex-wrap:nowrap;gap:6px;padding:6px 10px}
+  #bar button{white-space:nowrap;padding:8px 12px}
+  #bUndo{min-width:44px;padding:8px 10px;font-size:18px;line-height:1}
+  #mapShow{position:absolute;left:10px;top:60px;z-index:5}
+  #mapShow .showg{margin:0;background:#0b0d0fd9;border-radius:10px;padding:3px;display:inline-flex}
+  #mapShow .showg>.mute{display:none}
+  #mapShow .showg button{min-height:36px;padding:4px 10px;font-size:13px;border:0;border-radius:8px!important;margin:0;background:transparent;color:#cfd6da;white-space:nowrap}
+  #mapShow .showg button.on{background:#ffffff;color:#14191c}
+  #mapShow .symmenu{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-height:60vh}
+}
+.showg button.on::before{content:none}
+button.pri:disabled{background:var(--panel2);border-color:var(--line);color:var(--mute);opacity:1}
+@media (pointer:fine){.drop{display:block}} @media (pointer:coarse){#pSetup .drop{display:none}}
+#rmapWrap .big{right:62px;flex-wrap:nowrap}#rmapWrap .big .nx{min-width:0;flex:0 1 auto}
+#rmapWrap .big .nx span{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plotIcons button{flex-direction:column;gap:0;font-size:10px;height:58px;font-weight:500}
+#plotIcons button.on{outline-color:var(--blue)}
+#rmapWrap.tall{height:calc(100dvh - 70px - env(safe-area-inset-top))}
+@media (orientation:landscape) and (max-height:500px){#mapwrap{height:calc(100dvh - 110px)!important}#rmapWrap{height:calc(100dvh - 70px)}}
+dialog .ft:empty{display:none}
+#pageRec #heard.run{min-height:0;font-size:15px;padding:8px 12px}
+label.row{flex-wrap:nowrap;align-items:flex-start}label.row input[type=checkbox]{margin-top:1px}
+#rmapWrap .big div{white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -218,9 +248,10 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:8px;paddi
 <div id="bar">
   <button id="bOpen">Open files</button>
   <input id="fileIn" type="file" multiple accept=".usr,.gpx,.kml,.kmz" hidden>
-  <button id="bRules" title="Apply your pace-note rules to a range of race miles">Clean up notes</button>
-  <button id="bCorners" title="Add L1–L6 / R1–R6 or L 45–L 180 calls at every corner">Corner calls</button>
-  <button id="bUndo" disabled>Undo</button>
+  <button id="bTools" class="narrow" aria-haspopup="dialog">Tools ▾</button>
+  <button id="bRules" class="wide" title="Apply your pace-note rules to a range of race miles">Clean up notes</button>
+  <button id="bCorners" class="wide" title="Add L1–L6 / R1–R6 or L 45–L 180 calls at every corner">Corner calls</button>
+  <button id="bUndo" disabled title="Undo" aria-label="Undo">↶ <span class="wide">Undo</span></button>
   <span id="showGroup" class="showg" style="display:none" role="group" aria-label="Show on map"><span class="mute">Show</span>
     <button id="tTrails" title="Trails and course line (T)" aria-pressed="true">Trails</button><button id="tWpts" title="Your loaded waypoints (W)" aria-pressed="true">Waypoints</button><button id="tWptsMenu" class="ddb" title="Choose which symbols to show" aria-label="Choose which symbols to show" aria-haspopup="true" aria-expanded="false">▾</button><span class="ddwrap"><div id="symMenu" class="symmenu" hidden></div></span><button id="tCorners" title="Automatic corner calls (C)" aria-pressed="true">Corners</button></span>
   <span class="grow"></span>
@@ -241,8 +272,9 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:8px;paddi
   <div id="mapwrap">
     <canvas id="map"></canvas>
     <button id="bAdd" title="Or press + to drop one at the mouse pointer">Add waypoint <span class="mute wide" style="font-weight:500">or press +</span></button>
+    <div id="mapShow"></div>
     <div class="mapbtns"><button id="zIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zOut" title="Zoom out" aria-label="Zoom out">−</button><button id="zFit" title="Show the whole course" aria-label="Show the whole course">⤢</button><button id="zMe" title="Show where I am" aria-label="Show where I am">◎</button><button id="bLabels" title="Show or hide names on the map" aria-label="Show or hide names">Aa</button></div>
-    <div id="tileNote" class="notice">No map background here. It needs internet, and claude.ai blocks it, so use your hosted copy to see it.</div>
+    <div id="tileNote" class="notice">No map background (no signal). Notes still work.</div>
     <div id="addBar"><span>Move the map until the crosshair is on the spot.</span><button id="zDrop" class="pri">Drop here</button><button id="addDone">Done</button></div>
     <div id="hud" class="hud"></div><div id="attr"></div>
     <div id="empty" class="empty"><div class="card">
@@ -300,7 +332,7 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:8px;paddi
 <div id="heard" class="mute">Say “waypoint”, then the note. For example: “waypoint, five hundred, cattle guard, check up”. Say “scratch that” to remove the last one.</div>
 <div id="rmapWrap">
   <canvas id="rmap"></canvas>
-  <div class="big"><div>Waypoints<span id="sCount">0</span></div><div>Race mile<span id="sRm">–</span></div></div>
+  <div class="big"><div>Waypoints<span id="sCount">0</span></div><div>Race mile<span id="sRm">–</span></div><div class="nx" id="nxBox" style="display:none">Next<span id="sNext">–</span></div></div>
   <div class="ctl"><button id="rIn" aria-label="Zoom in">+</button><button id="rOut" aria-label="Zoom out">−</button><button id="rMe" title="Back to my position" aria-label="Back to my position">◎</button><button id="rFit" title="Show all imported trails" aria-label="Show all imported trails">⬚</button><button id="rPlot" title="Plot waypoints by tapping the map" aria-label="Plot waypoints by tapping the map" aria-pressed="false">📍</button><button id="rBig" title="Bigger map" aria-label="Bigger map">⤢</button></div>
   <div id="rBases" role="group" aria-label="Map background"><button data-b="sat">Satellite</button><button data-b="hybrid">Sat + roads</button><button data-b="streets">Street</button><button data-b="topo">Topo</button></div>
   <div id="rAttr"></div>
@@ -331,6 +363,13 @@ pre{background:var(--field);border:1px solid var(--line);border-radius:8px;paddi
   <label class="row"><input id="optRec" type="checkbox" checked> Record audio all day</label>
   <label class="row"><input id="optBeep" type="checkbox" checked> Beep when a waypoint is saved</label>
   <label class="row"><input id="optSay" type="checkbox"> Read each waypoint back to me</label>
+  <h2>While driving</h2>
+  <label class="row"><input id="optCall" type="checkbox" checked> Call out notes ahead (from imported trails and notes)</label>
+  <div class="row"><label for="leadSec">Warn this many seconds early at speed</label><input id="leadSec" type="text" inputmode="numeric" value="8" style="max-width:70px;flex:none"><span class="mute">s</span></div>
+  <label class="row"><input id="optOff" type="checkbox" checked> Warn me when I leave the course</label>
+  <div class="row"><label for="offFt">Off course after</label><input id="offFt" type="text" inputmode="numeric" value="300" style="max-width:80px;flex:none"><span class="mute">ft</span></div>
+  <label class="row"><input id="optSpeed" type="checkbox" checked> Colour my track by speed (green under 25 mph, yellow 25–50, red over 50)</label>
+  <p class="mute small">Bluetooth buttons: a clicker or page-turner paired as a keyboard drops a waypoint at your position each press (Space, Enter, Page Down or arrow keys).</p>
   <div class="row"><input id="sim" type="text" placeholder="Type a note to test, e.g. waypoint cattle guard" aria-label="Test note"><button id="simGo">Test</button></div>
   <div class="row"><button id="newDay" class="danger">Clear today and start a new day</button></div>
 </details>
@@ -1110,7 +1149,7 @@ function autoSetup() {
   const sr = seriesList().sort((x, y) => y.lines.length - x.lines.length)[0];
   let id = '';
   if (sr) id = sr.key;
-  else { const c = S.lines.filter(l => fileOf(l).isScore).sort((x, y) => y.points.length - x.points.length)[0]; if (c) id = String(c.id); }
+  else { const c = S.lines.filter(l => fileOf(l).isScore).sort((x, y) => y.points.length - x.points.length)[0] || S.lines.filter(l => l.points.length > 20).sort((x, y) => y.points.length - x.points.length)[0]; if (c) id = String(c.id); }
   if (!id) return;
   S.courseLineId = id; S.rmCal = null; recompute(); calibrate(true);
 }
@@ -1141,7 +1180,7 @@ function addXML(name, kind, d) {
   const f = newFile(name, kind);
   const icons = new Set(ICONS.map(i => i[0]));
   d.wpts.forEach(w => S.wpts.push({
-    id: newId(), fileId: f.id, lat: w.lat, lon: w.lon, name: w.name, note: w.note || '', icon: icons.has((w.sym || '').toLowerCase()) ? w.sym.toLowerCase() : '',
+    id: newId(), fileId: f.id, lat: w.lat, lon: w.lon, name: w.name, note: w.note || '', icon: icons.has((w.sym || '').toLowerCase()) ? (w.sym || '').toLowerCase() : '',
     sym: w.sym, ext: w.ext, seq: w.seq, alarmM: 0, time: w.time, dirty: false, deleted: false,
   }));
   if (d.wpts.some(w => w.ext && (w.ext.audible || w.ext.symbol))) f.app = 'LeadNav';
@@ -1376,9 +1415,9 @@ function renderEditor() {
       From ${esc(f.name)}<br>Position ${w.lat.toFixed(6)}, ${w.lon.toFixed(6)}
       ${w.time ? `<br>Created ${new Date(w.time).toISOString().replace('T', ' ').slice(0, 16)} UTC` : ''}
       ${r ? `<br>Lowrance icon number ${r.icon}, colour ${r.color}` : ''}</div></details>`;
-  const upd = (fn, redo) => { fn(); w.dirty = true; if (redo) renderEditor(); updateRow(w); draw(); };
-  $('#eName').oninput = e => upd(() => w.name = e.target.value);
-  $('#eNote').oninput = e => upd(() => w.note = e.target.value);
+  const upd = (fn, redo, field) => { const k = `${w.id}:${field || 'x'}`; if (!field || S.lastSnap !== k) { snapshot(`edit ${field || 'waypoint'}`); S.lastSnap = field ? k : null; } fn(); w.dirty = true; if (redo) renderEditor(); updateRow(w); draw(); };
+  $('#eName').oninput = e => upd(() => w.name = e.target.value, false, 'name');
+  $('#eNote').oninput = e => upd(() => w.note = e.target.value, false, 'note');
   el.querySelector('.icons').onclick = e => { const b = e.target.closest('button'); if (b) upd(() => { w.icon = b.dataset.ic; w.rawColor = 0; }, true); };
   const sw = el.querySelector('.swatches'); if (sw) sw.onclick = e => { const b = e.target.closest('button'); if (b) upd(() => w.rawColor = +b.dataset.col, true); };
   $('#eAlarm').onchange = e => upd(() => w.alarmM = (+e.target.value || 0) * FT, true);
@@ -1482,6 +1521,9 @@ $('#files').addEventListener('change', e => {
 $('#files').addEventListener('click', e => {
   if (e.target.dataset.a !== 'rm') return;
   const id = +e.target.closest('.file').dataset.id;
+  const fx = S.files.find(f => f.id === id), edited = S.wpts.some(w => w.fileId === id && w.dirty);
+  if (edited && !confirm(`Close ${fx.name}? It has edits you haven't exported. Undo can bring it back.`)) return;
+  snapshot('close file');
   S.files = S.files.filter(f => f.id !== id); S.wpts = S.wpts.filter(w => w.fileId !== id); S.lines = S.lines.filter(l => l.fileId !== id);
   if (S.sel && S.sel.fileId === id) S.sel = null;
   if (!S.lines.find(l => String(l.id) === S.courseLineId)) S.courseLineId = '';
@@ -1533,13 +1575,16 @@ function renderAll() { renderFiles(); renderIconMap(); renderTable(); renderEdit
 
 // ---------------- undo ----------------
 function snapshot(label) {
-  S.undo.push({ label, wpts: S.wpts.map(w => ({ ...w })), files: S.files.map(f => f.id) });
+  S.undo.push({ label, wpts: S.wpts.map(w => ({ ...w })), files: S.files.map(f => ({ ...f })), lines: S.lines.slice(), course: S.courseLineId, sel: S.sel && S.sel.id });
+  S.lastSnap = null;
   if (S.undo.length > 30) S.undo.shift();
   $('#bUndo').disabled = false;
 }
 $('#bUndo').onclick = () => {
   const s = S.undo.pop(); if (!s) return;
-  S.wpts = s.wpts; S.sel = null; recompute(); renderAll(); toast(`Undone: ${s.label}`);
+  S.wpts = s.wpts; S.files = s.files; S.lines = s.lines; S.courseLineId = s.course; S.lastSnap = null;
+  S.sel = s.sel != null ? S.wpts.find(w => w.id === s.sel && !w.deleted) || null : null;
+  recompute(); renderAll(); toast(`Undone: ${s.label}`);
 };
 
 // ---------------- dialog helper ----------------
@@ -1565,7 +1610,14 @@ function classify(text) {
   if (/\brocks?\b|rocky|boulders?/.test(t)) return 'rock';
   return 'caution';
 }
+function courseRange() {
+  if (!S.course) return null;
+  const a = S.rmCal ? calRM(0) : S.course.startMile, b = S.rmCal ? calRM(S.course.lengthMi) : S.course.startMile + S.course.lengthMi;
+  return [Math.floor(Math.min(a, b)), Math.ceil(Math.max(a, b))];
+}
+function fitRange(o) { const r = courseRange(); if (r && (o.to < r[0] || o.from > r[1])) { o.from = r[0]; o.to = r[1]; } }
 function rulesDialog() {
+  fitRange(R);
   const chk = k => `<input data-r="${k}" type="checkbox" ${R[k] ? 'checked' : ''}>`;
   const num = (k, w = 84) => `<input data-r="${k}" type="number" value="${esc(R[k])}" style="width:${w}px">`;
   const txt = (k, w) => `<input data-r="${k}" type="text" value="${esc(R[k])}" style="width:${w}px">`;
@@ -1667,7 +1719,7 @@ const CC = { style: 'grade', from: 320, to: 812, minAngle: 20, skip: true, colL:
 function cornerPlan() {
   if (!S.course0) throw new Error('This needs the course line. Open the SCORE course file, or choose it under Setup.');
   const M = CK.M_PER_MI, styles = CC.style === 'both' ? ['grade', 'deg'] : [CC.style];
-  const mine = S.wpts.filter(w => !w.deleted && !fileOf(w).corners);
+  const mine = S.wpts.filter(w => !w.deleted && !(fileOf(w) || {}).corners);
   const existing = mine.filter(w => /^\s*[LR]\s?\d|\b(left|right)\b/i.test(w.name));
   const near = (p) => existing.some(w => CK.hav(w, p) <= 45);
   const out = {};
@@ -1683,11 +1735,12 @@ function cornerPlan() {
   return out;
 }
 function cornersDialog() {
+  fitRange(CC);
   const sel = (k, v, t) => `<label class="opt"><input type="radio" name="ccStyle" value="${v}" ${CC.style === v ? 'checked' : ''}><span><b>${t[0]}</b><small>${t[1]}</small></span></label>`;
   const colSel = side => { const k = side === 'L' ? 'colL' : 'colR'; return SYM.palette('caution').map(([hex, nm], i) => `<button data-cc="${k}" data-i="${i}" class="${CC[k] === i ? 'on' : ''}" title="${nm}" aria-label="${nm}">${SYM.html('caution', 22, hex)}</button>`).join(''); };
   openDlg('Corner calls', `
-    <p class="lead">Adds a rally-style note at the entry of every corner on the course line. Grades were matched against the other team's L1–R6 calls in RM 63–320 and 813–970: the same grade on about half of them, and within one grade on nine in ten. Check them on the pre-run before trusting them.</p>
-    ${sel('s', 'grade', ['L1–L6 and R1–R6', '1 is the tightest, 6 the fastest. Same scale as the other team.'])}
+    <p class="lead">Adds a rally-style note at the entry of every corner on the course line. Grades were checked against a race team's hand-made L1–R6 calls on the 2026 Baja 1000: the same grade on about half, and within one grade on nine in ten. Check them on the pre-run before trusting them.</p>
+    ${sel('s', 'grade', ['L1–L6 and R1–R6', '1 is the tightest, 6 the fastest.'])}
     ${sel('s', 'deg', ['L 45, L 70, L 90, L 180', 'How far the corner turns, rounded to 45, 70, 90 or 180 degrees.'])}
     ${sel('s', 'both', ['Both', 'Two separate sets, so you can show either one.'])}
     <div class="row"><b>Race miles</b><input id="ccFrom" type="number" value="${CC.from}" style="width:84px"><span>to</span><input id="ccTo" type="number" value="${CC.to}" style="width:84px"></div>
@@ -1718,6 +1771,7 @@ function cornerPreview() {
 }
 function addCorners() {
   let plan; try { plan = cornerPlan(); } catch (e) { toast(e.message); return; }
+  if (!Object.values(plan).some(cs => cs.length)) { toast(`No corners found between RM ${CC.from} and ${CC.to}. Check the mile range.`, 6000); return; }
   snapshot('add corner calls'); let n = 0;
   for (const [st, cs] of Object.entries(plan)) {
     if (!cs.length) continue;
@@ -1893,12 +1947,12 @@ function toggleCorners() {
 function toggleTrails() { S.showLines = !S.showLines; cornerToggle(); draw(); }
 function toggleWpts() {
   S.showWpts = !S.showWpts;
-  if (!S.showWpts && S.sel && !fileOf(S.sel).corners) S.sel = null;
+  if (!S.showWpts && S.sel && !(fileOf(S.sel) || {}).corners) S.sel = null;
   renderAll(); toast(S.showWpts ? 'Waypoints shown.' : 'Waypoints hidden from the map and list. They are still exported.');
 }
 function renderSymMenu() {
   const c = {};
-  for (const w of S.wpts) { if (w.deleted || fileOf(w).corners || !fileOf(w).visible) continue; const k = symKey(w); c[k] = (c[k] || 0) + 1; }
+  for (const w of S.wpts) { const fw = fileOf(w); if (w.deleted || !fw || fw.corners || !fw.visible) continue; const k = symKey(w); c[k] = (c[k] || 0) + 1; }
   const keys = Object.keys(c).sort((x, y) => c[y] - c[x]);
   $('#symMenu').innerHTML = `<div class="smh"><b>Symbols to show</b><span><button data-sa="all">All</button><button data-sa="none">None</button></span></div>` +
     (keys.length ? keys.map(k => `<label class="smr"><input type="checkbox" data-sym="${k}" ${S.hideSym.has(k) ? '' : 'checked'}>${SYM.html(k, 22)}<span>${k === 'dot' ? 'Dots (SCORE points)' : LABEL[k]}</span><span class="mute">${c[k]}</span></label>`).join('') : '<div class="mute">No waypoints loaded.</div>') +
@@ -1914,6 +1968,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#symMe
 $('#tCorners').onclick = toggleCorners; $('#tTrails').onclick = toggleTrails; $('#tWpts').onclick = toggleWpts;
 $('#bExport').onclick = exportDialog;
 $('#bInspect').onclick = inspector;
+$('#bTools').onclick = () => openDlg('Tools', `<div class="stack" style="display:flex;flex-direction:column;gap:10px">
+  <button id="toolRules" style="text-align:left;padding:12px 14px"><b>Clean up notes</b><br><span class="mute small">Apply your pace-note rules to a range of race miles.</span></button>
+  <button id="toolCorners" style="text-align:left;padding:12px 14px"><b>Corner calls</b><br><span class="mute small">Add L1–L6 / R1–R6 calls at every corner of the course.</span></button>
+  <button id="toolInspect" style="text-align:left;padding:12px 14px"><b>Check a Lowrance file</b><br><span class="mute small">See how CourseKit read each .usr file.</span></button></div>`, []);
+document.addEventListener('click', e => { const t = e.target.closest('#toolRules,#toolCorners,#toolInspect'); if (!t) return; if (!S.files.length && t.id !== "toolInspect") { toast('Open a file first.'); return; } ({ toolRules: rulesDialog, toolCorners: cornersDialog, toolInspect: inspector })[t.id](); });
+// Narrow screens: the Show toggles live on the map, so the toolbar fits on one row.
+(() => { const g = $('#showGroup'), home = g.parentNode, next = g.nextSibling, mq = matchMedia('(max-width:1000px)');
+  const place = () => { if (mq.matches) $('#mapShow').appendChild(g); else home.insertBefore(g, next); }; place(); mq.addEventListener('change', place); })();
 $('#zIn').onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1);
 $('#zOut').onclick = () => zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, -1);
 $('#zFit').onclick = fit;
@@ -1973,9 +2035,11 @@ function startGps() {
     const f = { t: p.timestamp || Date.now(), lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, spd: p.coords.speed, hdg: p.coords.heading };
     fixes.push(f); if (fixes.length > 300) fixes.shift();
     const last = D.track[D.track.length - 1];
-    if (!last || f.t - last.t > 5000 || CK.hav(last, f) > 15) { D.track.push({ t: f.t, lat: +f.lat.toFixed(6), lon: +f.lon.toFixed(6) }); save(); }
+    if (!last || f.t - last.t > 5000 || CK.hav(last, f) > 15) { D.track.push({ t: f.t, lat: +f.lat.toFixed(6), lon: +f.lon.toFixed(6), s: f.spd != null && f.spd >= 0 ? +f.spd.toFixed(1) : null }); save(); }
     set('#sGps', `±${Math.round(f.acc / FT)} ft${f.spd != null ? ` · ${Math.round(f.spd * 2.23694)} mph` : ''}`, f.acc < 30 ? 'ok' : 'warn');
-    if (course) { const r = raceMile(f); set('#sRm', `${r.mile.toFixed(1)}${r.offM > 300 ? ' (off course)' : ''}`, r.offM > 300 ? 'warn' : 'ok'); }
+    let r = null;
+    if (course) { r = raceMile(f); const off = r.offM > offLimitM(); set('#sRm', `${r.mile.toFixed(1)}${off ? ' off' : ''}`, off ? 'warn' : 'ok'); }
+    alertsTick(f, r);
   }, e => set('#sGps', e.message || 'error', 'bad'), { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
 }
 function fixAt(t) {
@@ -2023,7 +2087,7 @@ function startSpeech() {
 function needTap() { set('#sSpeech', 'stopped — tap banner', 'bad'); $('#banner').style.display = 'block'; beep(220, .4); }
 $('#banner').onclick = () => { if (running) { try { sr && sr.abort(); } catch (_) {} startSpeech(); } };
 function showHeard(text, fin) {
-  const h = $('#heard'); h.className = fin ? '' : 'mute';
+  const h = $('#heard'); h.className = (fin ? '' : 'mute') + (running ? ' run' : '');
   h.innerHTML = text.replace(/[&<]/g, c => c === '&' ? '&amp;' : '&lt;').replace(/\bway\s?-?points?\b/gi, m => `<span class="wake">${m}</span>`);
 }
 
@@ -2099,6 +2163,7 @@ $('#go').onclick = async () => {
     running = true; $('#go').textContent = 'Stop'; $('#go').classList.add('on');
     if (!D.started) { D.started = Date.now(); save(); }
     try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); await audioCtx.resume(); } catch (_) {}
+    $('#heard').classList.add('run'); if (/^Say “waypoint”, then/.test($('#heard').textContent)) $('#heard').textContent = 'Listening for “waypoint”…';
     E = engine(); startGps(); keepAwake(); await startRec(); startSpeech();
     log(`— started ${new Date().toLocaleString()}`);
   } else {
@@ -2127,7 +2192,7 @@ function dayGpx() {
   return gpx;
 }
 $('#toEdit').onclick = () => {
-  if (!D.wpts.some(w => !w.deleted && w.lat != null)) { alert('No waypoints with a GPS position yet.'); return; }
+  if (!D.wpts.some(w => !w.deleted && w.lat != null)) { note('No waypoints with a GPS position yet. Start the day or plot one on the map first.'); return; }
   if (window.CKImport) { window.CKImport(`PaceNote ${stamp()}.gpx`, dayGpx()); location.hash = 'edit'; }
 };
 $('#xNotes').onclick = () => {
@@ -2181,7 +2246,13 @@ function rdraw() {
   L.files.forEach((f, i) => { if (!f.visible) return; const col = LAYER_COLORS[i % LAYER_COLORS.length]; f.lines.forEach(l => line(l.points, col, 2)); });
   if (course) { line(course.points, '#0008', 6); line(course.points, 'rgba(255,138,31,.95)', 3.5); }
   if (RM.z >= 11) { rctx.globalAlpha = .8; L.files.forEach(f => { if (!f.visible) return; for (const w of f.wpts) { if (!onScreen(w.lat, w.lon)) continue; const [x, y] = S2(w.lat, w.lon); const im = SYM.img(w.icon || 'dot', null, rsched); if (im) rctx.drawImage(im, x - 10, y - 10, 20, 20); } }); rctx.globalAlpha = 1; }
-  line(D.track, '#4aa3ff', 2);
+  if ($('#optSpeed').checked && D.track.some(q => q.s != null)) {
+    rctx.lineWidth = 3.5; rctx.lineCap = 'round';
+    for (let i = 1; i < D.track.length; i++) { const a = D.track[i - 1], b = D.track[i]; if (b.t - a.t > 60000) continue; const mph = (b.s ?? a.s ?? 0) * 2.23694;
+      rctx.strokeStyle = b.s == null && a.s == null ? '#4aa3ff' : mph < 25 ? '#3ec46d' : mph < 50 ? '#f2c41a' : '#ff5a4f';
+      const [x1, y1] = S2(a.lat, a.lon), [x2, y2] = S2(b.lat, b.lon); rctx.beginPath(); rctx.moveTo(x1, y1); rctx.lineTo(x2, y2); rctx.stroke(); }
+    rctx.lineCap = 'butt';
+  } else line(D.track, '#4aa3ff', 2);
   rctx.textAlign = 'center'; rctx.textBaseline = 'middle';
   for (const w of D.wpts) { if (w.deleted || w.lat == null) continue; const [x, y] = S2(w.lat, w.lon); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue; const im = SYM.img(w.icon || 'caution', null, rsched); if (im) rctx.drawImage(im, x - 14, y - 14, 28, 28); if (w.plotted) { rctx.strokeStyle = '#fff'; rctx.lineWidth = 2; rctx.beginPath(); rctx.arc(x, y, 17, 0, 7); rctx.stroke(); rctx.lineWidth = 1; } }
   if (me) {
@@ -2257,7 +2328,7 @@ function buildCourseFromLayers() {
   if (key.startsWith('s:')) { const [, fi, ...pre] = key.split(':'); const s = L.files[+fi] && seriesOf(+fi).find(x => x.key === key); if (s) pts = CK.joinSeries(s.parts.map(i => L.files[+fi].lines[i])).points; }
   else if (key.startsWith('l:')) { const [, fi, li] = key.split(':').map(Number); const l = L.files[fi] && L.files[fi].lines[li]; if (l) pts = l.points; }
   if (pts && pts.length > 1) {
-    course = CK.buildCourse(pts, 0);
+    course = CK.buildCourse(L.rev ? pts.slice().reverse() : pts, 0);
     // Line race miles up with any "RM 123" notes in the imported files (SCORE course files have them).
     const marks = [];
     L.files.forEach(f => f.wpts.forEach(w => { const m = /\bRM\s*([0-9]+(?:\.[0-9]+)?)/i.exec(`${w.name} ${w.note}`); if (!m) return; const r = CK.project(course, w); if (r.offM < 300) marks.push([r.mile, +m[1]]); }));
@@ -2286,12 +2357,13 @@ function renderLayers() {
   el.innerHTML = L.files.map((f, i) => `<div class="layer"><span class="sw" style="background:${LAYER_COLORS[i % LAYER_COLORS.length]}"></span>
     <label><input type="checkbox" data-vis="${i}" ${f.visible ? 'checked' : ''}><span><b>${f.name.replace(/</g, '&lt;')}</b><small>${f.lines.length} trail${f.lines.length === 1 ? '' : 's'} · ${f.wpts.length} waypoint${f.wpts.length === 1 ? '' : 's'}</small></span></label>
     <button class="quiet" data-rm="${i}" aria-label="Remove ${f.name.replace(/"/g, '')}">✕</button></div>`).join('') +
-    `<div class="row"><label for="courseSel">Race miles from</label><select id="courseSel"><option value="auto">Longest trail (automatic)</option><option value="none">No course</option>${ch.map(c => `<option value="${c.key}">${c.label.replace(/</g, '&lt;')}</option>`).join('')}</select></div>${L.info ? `<p class="mute small">${L.info}</p>` : ''}`;
-  $('#courseSel').value = ch.some(c => c.key === L.course) || L.course === 'none' ? L.course : 'auto';
+    `<div class="row"><label for="recCourseSel">Race miles from</label><select id="recCourseSel"><option value="auto">Longest trail (automatic)</option><option value="none">No course</option>${ch.map(c => `<option value="${c.key}">${c.label.replace(/</g, '&lt;')}</option>`).join('')}</select></div><label class="row"><input type="checkbox" id="recRev" ${L.rev ? 'checked' : ''}> Course runs the other way (reverse the trail)</label>${L.info ? `<p class="mute small">${L.info}</p>` : ''}`;
+  $('#recCourseSel').value = ch.some(c => c.key === L.course) || L.course === 'none' ? L.course : 'auto';
 }
 $('#layers').onchange = e => {
   if (e.target.dataset.vis != null) { L.files[+e.target.dataset.vis].visible = e.target.checked; saveLayers(); rsched(); }
-  if (e.target.id === 'courseSel') { L.course = e.target.value; saveLayers(); buildCourseFromLayers(); rsched(); }
+  if (e.target.id === 'recRev') { L.rev = e.target.checked; saveLayers(); buildCourseFromLayers(); rsched(); }
+  if (e.target.id === 'recCourseSel') { L.course = e.target.value; saveLayers(); buildCourseFromLayers(); rsched(); }
 };
 $('#layers').onclick = e => {
   const i = e.target.closest('[data-rm]') && +e.target.closest('[data-rm]').dataset.rm; if (i == null || isNaN(i)) return;
@@ -2302,7 +2374,7 @@ if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIn
 $('#trailBtn').onclick = () => $('#trailIn').click();
 $('#trailIn').onchange = async e => {
   const added = [];
-  for (const f of e.target.files) { try { const r = await readTrailFile(f); L.files.push(r); added.push(`${f.name}: ${r.lines.length} trails, ${r.wpts.length} waypoints`); } catch (er) { alert(`${f.name}: ${er.message}`); } }
+  for (const f of e.target.files) { try { const r = await readTrailFile(f); L.files.push(r); added.push(`${f.name}: ${r.lines.length} trails, ${r.wpts.length} waypoints`); } catch (er) { note(`${f.name}: ${er.message}`); } }
   e.target.value = '';
   if (!added.length) return;
   log('imported ' + added.join('; '));
@@ -2332,11 +2404,12 @@ function hitWaypoint(x, y) {
 }
 $('#rPlot').onclick = () => { RM.plot = !RM.plot; $('#rPlot').classList.toggle('on', RM.plot); $('#rPlot').setAttribute('aria-pressed', RM.plot); rsched(); };
 const PLOT_ICONS = ['caution', 'skull', 'rock', 'hooves', 'deer', 'check', 'house', 'gas', 'star', 'other', 'dot'].filter(k => SYM.has(k));
+const PLOT_LABEL = { caution: 'Caution', skull: 'Danger', rock: 'Rocks', hooves: 'Gate', deer: 'Animals', check: 'Check', house: 'Pit', gas: 'Gas', star: 'Flat out', other: 'Other', dot: 'Dot' };
 let plotting = null;
 function plotDialog(w, ll) {
   plotting = { w, ll, icon: w ? w.icon || 'caution' : 'caution' };
   $('#plotT').textContent = w ? `${w.name}${w.rm != null ? ` · RM ${w.rm.toFixed(1)}` : ''}` : 'Plot a waypoint';
-  $('#plotIcons').innerHTML = PLOT_ICONS.map(k => `<button type="button" data-i="${k}" class="${k === plotting.icon ? 'on' : ''}" aria-label="${k}">${SYM.html(k, 30)}</button>`).join('');
+  $('#plotIcons').innerHTML = PLOT_ICONS.map(k => `<button type="button" data-i="${k}" class="${k === plotting.icon ? 'on' : ''}" aria-label="${PLOT_LABEL[k] || k}">${SYM.html(k, 26)}<span>${PLOT_LABEL[k] || k}</span></button>`).join('');
   $('#plotNote').value = w ? w.note || '' : '';
   $('#plotCall').value = w ? w.callout ?? '' : ($('#defCallout').value || '500');
   const p = w || ll;
@@ -2349,7 +2422,7 @@ function plotDialog(w, ll) {
 $('#plotIcons').onclick = e => { const b = e.target.closest('button'); if (!b) return; plotting.icon = b.dataset.i; document.querySelectorAll('#plotIcons button').forEach(x => x.classList.toggle('on', x === b)); };
 $('#plotX').onclick = () => $('#plotDlg').close();
 $('#plotHere').onclick = () => {
-  const me = fixes[fixes.length - 1]; if (!me) { alert('No GPS position yet. Tap Start the day, or plot on the map instead.'); return; }
+  const me = fixes[fixes.length - 1]; if (!me) { note('No GPS position yet. Tap Start the day, or tap the map to plot instead.'); $('#plotDlg').close(); return; }
   plotting.ll = { lat: me.lat, lon: me.lon, acc: me.acc };
   $('#plotWhere').textContent = `${me.lat.toFixed(5)}, ${me.lon.toFixed(5)} (my position)`;
 };
@@ -2360,6 +2433,73 @@ $('#plotSave').onclick = () => {
   else { const q = plotting.ll; dropWaypoint({ t: Date.now(), plotted: true, fix: { lat: q.lat, lon: q.lon, acc: q.acc ?? 0, spd: null, stale: false }, note, icon: plotting.icon, callout, heard: '(plotted on the map)' }); }
   $('#plotDlg').close(); rsched();
 };
+// ---------- driving alerts: notes ahead, off course, Bluetooth buttons ----------
+function note(msg) { const n = $('#recNote'); n.textContent = msg; n.style.display = 'block'; clearTimeout(note.t); note.t = setTimeout(() => { n.style.display = 'none'; }, 7000); }
+const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : d; };
+const offLimitM = () => num('#offFt', 300) * FT;
+function say(text) {
+  if (!window.speechSynthesis) return;
+  try { const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; speechSynthesis.speak(u); } catch (_) {}
+}
+// Words a note says that only make sense on paper (race mile, callout distance), stripped before speaking.
+const spoken = w => {
+  const nm = /^\s*(WP|WPT|W|Waypoint)?\s*\d+\s*$/i.test(w.name || '') ? '' : w.name || '';
+  let t = `${nm}${w.note && w.note !== nm ? ` ${w.note}` : ''}`;
+  t = t.replace(/\bRM\s*\d+(\.\d+)?\b/gi, '').replace(/\b(1000|500|300|200)\s*(ft|')?/gi, '').replace(/\bway\s?-?points?\b/gi, 'marker').replace(/[#_\-–·]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) t = (w.icon || 'caution').replace('hooves', 'gate').replace('other', 'note');
+  return t.length > 70 ? t.slice(0, 70) : t;
+};
+const calloutFt = w => { const m = /\b(1000|500|300|200)\b/.exec(`${w.name} ${w.note}`); return m ? +m[1] : num('#defCallout', 500); };
+const AL = { st: new Map(), off: false, offN: 0, next: null };
+let tgtCache = null, tgtKey = '';
+function targets() {
+  const key = `${L.files.length}:${L.files.map(f => f.visible ? f.wpts.length : 0).join(',')}:${course ? course.lengthMi : 0}:${L.rev ? 1 : 0}`;
+  if (tgtCache && key === tgtKey) return tgtCache;
+  tgtKey = key; tgtCache = [];
+  L.files.forEach((f, fi) => { if (!f.visible) return; f.wpts.forEach((w, wi) => {
+    if (/^\s*RM\s*\d+\s*$/i.test(w.name || '')) return; // bare SCORE mile markers are not notes
+    const t = { key: `${fi}:${wi}`, lat: w.lat, lon: w.lon, w, ft: calloutFt(w) };
+    if (course) { const r = CK.project(course, w); if (r.offM < 150) t.cm = r.mile; }
+    tgtCache.push(t);
+  }); });
+  return tgtCache;
+}
+const bearing = (a, b) => { const y = Math.sin((b.lon - a.lon) * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180), x = Math.cos(a.lat * Math.PI / 180) * Math.sin(b.lat * Math.PI / 180) - Math.sin(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.cos((b.lon - a.lon) * Math.PI / 180); return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; };
+function alertsTick(f, r) {
+  if (!running) return;
+  const spd = f.spd != null && f.spd > 0 ? f.spd : 0;
+  // off course
+  if ($('#optOff').checked && course && r) {
+    if (r.offM > offLimitM()) { AL.offN++; if (!AL.off && AL.offN >= 2) { AL.off = true; beep(330, .18); setTimeout(() => beep(330, .18), 220); setTimeout(() => beep(330, .3), 440); say('Off course'); log(`${hhmmss(f.t)}  off course, ${Math.round(r.offM / FT)} ft`); } }
+    else { AL.offN = 0; if (AL.off && r.offM < offLimitM() * .6) { AL.off = false; say('Back on course'); } }
+  }
+  // notes ahead
+  if (!$('#optCall').checked) { $('#nxBox').style.display = 'none'; return; }
+  const ts = targets(); if (!ts.length) { $('#nxBox').style.display = 'none'; return; }
+  const myCm = course && r && r.offM < offLimitM() ? CK.project(course, f).mile : null;
+  const lead = num('#leadSec', 8);
+  let best = null;
+  for (const t of ts) {
+    let d; // metres ahead
+    if (myCm != null && t.cm != null) { d = (t.cm - myCm) * CK.M_PER_MI; if (d < -40) { if (AL.st.get(t.key)) AL.st.delete(t.key); continue; } }
+    else { d = CK.hav(f, t); if (d > 3000) { AL.st.delete(t.key); continue; }
+      if (f.hdg != null && !isNaN(f.hdg) && spd > 3 && d > 40) { let db = Math.abs(bearing(f, t) - f.hdg); if (db > 180) db = 360 - db; if (db > 55) continue; } }
+    if (!best || d < best.d) best = { t, d };
+    const st = AL.st.get(t.key) || 0, warnM = Math.max(t.ft * FT, spd * lead), arriveM = Math.max(25, spd * 1.5);
+    if (st < 1 && d <= warnM && d > arriveM) { AL.st.set(t.key, 1); beep(990, .1); say(`${t.ft} feet. ${spoken(t.w)}`); }
+    else if (st < 2 && d <= arriveM) { AL.st.set(t.key, 2); say(spoken(t.w)); }
+  }
+  if (best) { $('#nxBox').style.display = ''; $('#sNext').textContent = `${best.d < 1609 ? `${Math.max(0, Math.round(best.d / FT / 10) * 10)} ft` : `${(best.d / 1609.34).toFixed(1)} mi`} · ${spoken(best.t.w)}`; }
+  else $('#nxBox').style.display = 'none';
+}
+// Bluetooth clickers and page-turners pair as keyboards: each press drops a waypoint at the current position.
+document.addEventListener('keydown', e => {
+  if (!running || location.hash !== '#record') return;
+  if (e.target.closest && e.target.closest('input,textarea,select,dialog[open]')) return;
+  if (![' ', 'Enter', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'MediaPlayPause', 'MediaTrackNext'].includes(e.key)) return;
+  e.preventDefault();
+  dropWaypoint({ t: Date.now(), note: '', icon: 'caution', callout: $('#defCallout').value || '500', heard: '(button)' });
+});
 // ---------- boot ----------
 (async () => {
   try {

@@ -1,9 +1,9 @@
 // CourseKit service worker: keeps the app working with no signal, and keeps map squares you've viewed.
-const VERSION = 'a51886d62c';
+const VERSION = 'b967301768';
 const APP = `coursekit-app-${VERSION}`;
 const TILES = 'coursekit-tiles';
 const MAX_TILES = 3000;
-const SHELL = ['app.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-32.png'];
+const SHELL = ['app.html', 'index.html', 'support.html', 'privacy.html', 'site.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-32.png'];
 const TILE_HOSTS = /(^|\.)(arcgisonline\.com|opentopomap\.org|openstreetmap\.org)$/;
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
