@@ -2,29 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CourseKit</title>
-<meta name="description" content="Edit Lowrance pace notes for desert racing and record new ones by voice.">
-<link rel="stylesheet" href="site.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CourseKit Pace Notes</title>
+<meta name="claude:search" content="Launch page for CourseKit Pace Notes, an iPhone and iPad app for desert racers that edits Lowrance GPS waypoint files and records new pace notes by voice. Dark truck-black page with a cream race plate logo, orange accents and real app screenshots. A product landing page with an App Store link, how it works, features and privacy.">
+<meta name="description" content="Pace notes for desert racing. Open your Lowrance waypoint file, clean up every note in race-mile order, and add new ones by voice while you pre-run. Free for iPhone and iPad.">
+<meta property="og:title" content="CourseKit Pace Notes">
+<meta property="og:description" content="Pace notes for desert racing. Free for iPhone and iPad.">
+<meta property="og:image" content="img/plate.png">
+<meta name="theme-color" content="#14191c">
 <link rel="icon" href="icon-32.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<main>
-<img class="appicon" src="icon-192.png" width="96" height="96" alt="CourseKit app icon">
-<h1>CourseKit</h1>
-<p class="lead">Pace notes for desert racing. Open the waypoint files from a Lowrance GPS, see them on a map with race miles, clean them up, and write a file that loads straight back onto the unit.</p>
-<ul>
-  <li><b>Edit notes:</b> Lowrance .usr, GPX, KML and KMZ files, a roadbook list in race-mile order, your own pace-note rules, automatic corner calls (L1–L6 or L 45–L 180).</li>
-  <li><b>Record a drive:</b> say “waypoint” and the note while pre-running; the phone drops the pin where you said it.</li>
-</ul>
-<p>Your files never leave your device.</p>
-<p><b>Coming soon to the App Store for iPhone and iPad.</b></p>
-<ul class="links">
-  <li><a href="support.html">Support</a></li>
-  <li><a href="privacy.html">Privacy policy</a></li>
-</ul>
-<p class="muted">© 2026 Mason Chavez. Not affiliated with or endorsed by Lowrance; Lowrance is a trademark of its owner.</p>
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/plate.png" width="40" height="40" alt=""> CourseKit</a>
+  <nav><a href="#how">How it works</a><a href="#record">Record a drive</a><a href="support.html">Support</a></nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="copy">
+    <h1>Pace notes for desert racing</h1>
+    <p class="lead">Open the waypoint file from your Lowrance, clean up every note in race-mile order, and add new ones by voice while you pre-run. Then send it straight back to the unit.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6844795269">Get it on the App Store</a>
+    <p class="small">Free for iPhone and iPad. No account, no ads.</p>
+  </div>
+  <div class="shots">
+    <img class="shot front" src="img/edit-notes.jpg" width="640" height="1391" alt="Edit notes screen: an orange course line with waypoint icons on a map, above a roadbook list in race-mile order">
+  </div>
+</section>
+
+<section id="how" class="band plate">
+  <h2>Fix the notes before race week, not on the unit</h2>
+  <ol class="steps">
+    <li><b>Open your file</b><span>The .usr straight off the Lowrance, or a GPX, KML or KMZ. No file? Start from a blank map.</span></li>
+    <li><b>Clean it up</b><span>Every note in a roadbook list in race-mile order. Fix the wording, change icons, set your own pace-note rules and corner calls (L1 to L6, or L 45 to L 180).</span></li>
+    <li><b>Load it back</b><span>Export writes a .usr file that goes straight back onto the unit, or share it with your co-driver.</span></li>
+  </ol>
+</section>
+
+<section class="band split">
+  <img class="shot" src="img/edit-waypoint.jpg" width="640" height="1391" loading="lazy" alt="One waypoint open for editing at mile 31.0: name on the Lowrance, a note about a tight squeeze between boulders, and icon choices">
+  <div>
+    <h2>Every note, one tap away</h2>
+    <p>Tap any waypoint to see its race mile, the name the Lowrance will show, your longer note and its icon. Search notes, filter by icon or by mile range, and undo anything.</p>
+    <p class="quote">RM 031 rocks R2 tight. Slow to 15 mph.</p>
+  </div>
+</section>
+
+<section id="record" class="band split rev">
+  <img class="shot" src="img/record.jpg" width="640" height="1391" loading="lazy" alt="Record a drive screen with Start the day, voice instructions, a map and status tiles for GPS, listening, recording and screen">
+  <div>
+    <h2>Pre-run with your voice</h2>
+    <p>Tap Start the day, mount the phone and drive. Say “waypoint”, then the note: “waypoint, five hundred, cattle guard, check up”. The pin drops where you said it. Say “scratch that” to take the last one back.</p>
+    <p>Load a course or an old pre-run and CourseKit reads out the notes coming up.</p>
+    <p class="small">Driving? Use your voice only and let a passenger handle the screen.</p>
+  </div>
+</section>
+
+<section class="band facts">
+  <div><b>Your files stay on your phone</b><span>No account, no analytics, no ads. Voice is recognised on the device when iOS supports it.</span></div>
+  <div><b>Works without signal</b><span>Everything but the map tiles works offline, so notes and recording keep going in the desert.</span></div>
+  <div><b>Made by a racer</b><span>Built by Mason Chavez, who co-drove and navigated the 2026 Baja 1000 and wanted a better way to fix his own notes.</span></div>
+</section>
+
+<section class="band end">
+  <img src="img/plate.png" width="120" height="120" alt="CourseKit race plate logo">
+  <h2>See you at race mile zero</h2>
+  <a class="cta" href="https://apps.apple.com/app/id6844795269">Get it on the App Store</a>
+</section>
 </main>
+
+<footer class="band foot">
+  <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:coursekitpacenotes@gmail.com">coursekitpacenotes@gmail.com</a></p>
+  <p>Map data © OpenStreetMap contributors. Topo map style © OpenTopoMap (CC-BY-SA).</p>
+  <p>Not affiliated with or endorsed by Lowrance; Lowrance is a trademark of its owner. App Store is a service mark of Apple Inc.</p>
+  <p>© 2026 Mason Chavez</p>
+</footer>
 </body>
 </html>
